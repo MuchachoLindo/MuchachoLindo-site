@@ -11,49 +11,62 @@
       padding: 0;
     }
 
-    /* 默认暗黑系 Liquid Glass 变量 */
     :root {
       --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.78);
-      --glass-bg: rgba(255, 255, 255, 0.12);
-      --glass-bg-hover: rgba(255, 255, 255, 0.18);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      --pill-bg: rgba(255, 255, 255, 0.1);
-      --pill-active-bg: rgba(255, 255, 255, 0.28);
-      --bg-base: #0f172a;
-      --bg-glow-1: radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.65) 0%, transparent 45%);
-      --bg-glow-2: radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.55) 0%, transparent 42%);
-      --bg-glow-3: radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.55) 0%, transparent 48%);
-      --title-gradient: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.65) 100%);
+      --text-sub: rgba(255, 255, 255, 0.82);
+      --glass-bg: rgba(15, 23, 42, 0.36);
+      --glass-bg-hover: rgba(15, 23, 42, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --pill-active-bg: rgba(255, 255, 255, 0.3);
+      --bg-fallback: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --overlay-bg: rgba(0, 0, 0, 0.22);
+      --title-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
     }
 
-    /* 明亮系 Liquid Glass 变量 */
     :root[data-theme="light"] {
       --text-main: #0f172a;
-      --text-sub: rgba(15, 23, 42, 0.75);
-      --glass-bg: rgba(255, 255, 255, 0.52);
-      --glass-bg-hover: rgba(255, 255, 255, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.75);
-      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --pill-bg: rgba(15, 23, 42, 0.06);
+      --text-sub: rgba(15, 23, 42, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-hover: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --pill-bg: rgba(15, 23, 42, 0.08);
       --pill-active-bg: rgba(255, 255, 255, 0.92);
-      --bg-base: #eef2ff;
-      --bg-glow-1: radial-gradient(circle at 15% 15%, rgba(129, 140, 248, 0.55) 0%, transparent 45%);
-      --bg-glow-2: radial-gradient(circle at 85% 20%, rgba(244, 114, 182, 0.45) 0%, transparent 42%);
-      --bg-glow-3: radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.5) 0%, transparent 48%);
-      --title-gradient: linear-gradient(135deg, #0f172a 0%, rgba(51, 65, 85, 0.75) 100%);
+      --bg-fallback: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      --overlay-bg: rgba(255, 255, 255, 0.18);
+      --title-shadow: 0 4px 24px rgba(255, 255, 255, 0.65);
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       min-height: 100vh;
       color: var(--text-main);
-      background-color: var(--bg-base);
-      background-image: var(--bg-glow-1), var(--bg-glow-2), var(--bg-glow-3);
-      background-attachment: fixed;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      background: var(--bg-fallback);
       overflow-x: hidden;
+      transition: color 0.3s ease;
+    }
+
+    /* Bing 每日壁纸层 */
+    .bing-wallpaper {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: var(--bg-fallback);
+      z-index: -2;
+      transition: opacity 0.6s ease, filter 0.35s ease;
+    }
+
+    /* 调和对比度的遮罩层 */
+    .wallpaper-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      z-index: -1;
+      transition: background 0.35s ease;
     }
 
     .glass-card {
@@ -61,8 +74,8 @@
       padding: 1.15rem 1.4rem;
       border-radius: 20px;
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -73,7 +86,6 @@
       background: var(--glass-bg-hover);
     }
 
-    /* 左上角：网址标题 */
     .top-left {
       top: 24px;
       left: 24px;
@@ -86,7 +98,6 @@
       color: var(--text-main);
     }
 
-    /* 右上角：GMT+8 时间与日期 */
     .top-right {
       top: 24px;
       right: 24px;
@@ -107,7 +118,6 @@
       color: var(--text-main);
     }
 
-    /* 左下角：主题切换 */
     .bottom-left {
       bottom: 24px;
       left: 24px;
@@ -145,7 +155,6 @@
       font-weight: 600;
     }
 
-    /* 右下角：IP 与 UA */
     .bottom-right {
       bottom: 24px;
       right: 24px;
@@ -168,7 +177,6 @@
       color: var(--text-main);
     }
 
-    /* 中央主标语 */
     .center-hero {
       position: fixed;
       top: 50%;
@@ -177,18 +185,24 @@
       text-align: center;
       pointer-events: none;
       z-index: 1;
+      max-width: 80vw;
     }
 
     .center-hero h1 {
       font-size: clamp(1.8rem, 4vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.6px;
-      background: var(--title-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text-main);
+      text-shadow: var(--title-shadow);
     }
 
-    /* 移动端适配 */
+    .wallpaper-caption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      text-shadow: var(--title-shadow);
+    }
+
     @media (max-width: 820px) {
       body {
         padding: 16px;
@@ -217,22 +231,23 @@
   </style>
 </head>
 <body>
+  <div class="bing-wallpaper" id="bing-wallpaper"></div>
+  <div class="wallpaper-overlay"></div>
+
   <main class="center-hero">
     <h1>MuchachoLindo</h1>
+    <div class="wallpaper-caption" id="wallpaper-caption"></div>
   </main>
 
-  <!-- 左上角：网址标题 -->
   <header class="glass-card top-left">
     <div class="brand-title">MuchachoLindo</div>
   </header>
 
-  <!-- 右上角：精确到秒的 GMT+8 中国标准格式时间 -->
   <section class="glass-card top-right" aria-label="北京时间">
     <div class="clock-label">北京时间 (GMT+8)</div>
     <div class="clock-value" id="gmt8-clock">加载中...</div>
   </section>
 
-  <!-- 左下角：明亮 / 暗黑 / 跟随系统 -->
   <section class="glass-card bottom-left" aria-label="外观模式切换">
     <div class="theme-title">外观模式</div>
     <div class="theme-switch" role="group" aria-label="主题选择">
@@ -242,7 +257,6 @@
     </div>
   </section>
 
-  <!-- 右下角：UA 与 IP -->
   <aside class="glass-card bottom-right" aria-label="客户端信息">
     <div class="meta-row">
       <span class="meta-key">IP 地址：</span>
@@ -311,7 +325,40 @@
       }
     });
 
-    // 3. User-Agent 与 IP 地址
+    // 3. Bing 每日壁纸加载（带回退）
+    const wallpaperEl = document.getElementById("bing-wallpaper");
+    const captionEl = document.getElementById("wallpaper-caption");
+
+    async function loadBingWallpaper() {
+      const endpoints = [
+        "https://bing.biturl.top/?resolution=1920&format=json&index=0&mkt=zh-CN",
+        "https://bing.biturl.top/?resolution=1920&format=json&index=0&mkt=en-US"
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.url) {
+            const img = new Image();
+            img.onload = () => {
+              wallpaperEl.style.backgroundImage = `url("${data.url}")`;
+              if (data.copyright) {
+                captionEl.textContent = data.copyright;
+              }
+            };
+            img.src = data.url;
+            return;
+          }
+        } catch (_) {
+          // 尝试下一个接口
+        }
+      }
+    }
+    loadBingWallpaper();
+
+    // 4. User-Agent 与 IP 地址
     document.getElementById("client-ua").textContent = navigator.userAgent;
 
     const ipEl = document.getElementById("client-ip");
