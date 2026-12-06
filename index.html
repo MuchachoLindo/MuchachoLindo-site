@@ -5,28 +5,170 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muchacho Lindo</title>
   <style>
-    body {
+    /* 基础重置与系统字体 */
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      background: #0f172a;
-      color: #f8fafc;
+      padding: 0;
     }
-    .card {
-      padding: 2rem;
-      border-radius: 12px;
-      background: #1e293b;
-      max-width: 420px;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      color: #ffffff;
+      overflow-x: hidden;
+      /* 苹果风格流体彩幻渐变背景 */
+      background: radial-gradient(circle at 15% 15%, #4f46e5 0%, transparent 40%),
+                  radial-gradient(circle at 85% 20%, #ec4899 0%, transparent 35%),
+                  radial-gradient(circle at 50% 80%, #06b6d4 0%, transparent 45%),
+                  #0f172a;
+      background-attachment: fixed;
+    }
+
+    /* 苹果 Liquid Glass (毛玻璃) 核心卡片类 */
+    .glass-card {
+      position: fixed;
+      padding: 1.25rem 1.5rem;
+      border-radius: 20px;
+      
+      /* 半透明与高斯模糊 */
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(25px) saturate(190%);
+      -webkit-backdrop-filter: blur(25px) saturate(190%);
+      
+      /* 细节高光边框 */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      
+      /* 柔和弥散阴影 */
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+      
+      /* 悬浮微动效 */
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                  background 0.3s ease;
+      
+      max-width: 300px;
+      z-index: 10;
+    }
+
+    /* 悬停微光增强 */
+    .glass-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.35),
+                  inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* 卡片内部排版 */
+    .glass-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      color: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .glass-card p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* --- 四角绝对定位 --- */
+    .top-left {
+      top: 24px;
+      left: 24px;
+    }
+
+    .top-right {
+      top: 24px;
+      right: 24px;
+    }
+
+    .bottom-left {
+      bottom: 24px;
+      left: 24px;
+    }
+
+    .bottom-right {
+      bottom: 24px;
+      right: 24px;
+    }
+
+    /* 网页中央标志（可选提示） */
+    .center-content {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       text-align: center;
+      pointer-events: none;
+    }
+
+    .center-content h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 移动端响应式适配 */
+    @media (max-width: 768px) {
+      .glass-card {
+        position: static;
+        max-width: 100%;
+        margin: 12px;
+      }
+      .center-content {
+        position: static;
+        transform: none;
+        padding: 40px 20px 20px;
+      }
+      body {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
+
+  <!-- 中央视觉标题 -->
+  <div class="center-content">
     <h1>muchacholindo.dpdns.org</h1>
-    <p>界面已上线，接下来可以在这里继续扩展页面内容。</p>
   </div>
+
+  <!-- 左上角模块 -->
+  <div class="glass-card top-left">
+    <h3>📍 左上角区域</h3>
+    <p>可以放 Logo、站点标题或主导航菜单。</p>
+  </div>
+
+  <!-- 右上角模块 -->
+  <div class="glass-card top-right">
+    <h3>🌐 右上角区域</h3>
+    <p>适合放置语言切换、主题模式或个人登录状态。</p>
+  </div>
+
+  <!-- 左下角模块 -->
+  <div class="glass-card bottom-left">
+    <h3>📊 左下角区域</h3>
+    <p>用于显示实时数据、状态提示或快捷控制面板。</p>
+  </div>
+
+  <!-- 右下角模块 -->
+  <div class="glass-card bottom-right">
+    <h3>💬 右下角区域</h3>
+    <p>常见于联系方式、社交链接或浮动客服按钮。</p>
+  </div>
+
 </body>
 </html>
