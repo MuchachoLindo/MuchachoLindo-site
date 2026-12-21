@@ -26,7 +26,7 @@
       --text-sub: rgba(255, 255, 255, 0.85);
       --text-caption: rgba(255, 255, 255, 0.88);
       --glass-surface: rgba(33, 47, 69, 0.56);
-      --glass-highlight: rgba(91, 141, 199, 0.56);
+      --glass-highlight: rgba(0, 0, 0, 0.56);
       --glass-filter: blur(11px) saturate(155%);
       --glass-bg: var(--glass-surface);
       --glass-bg-hover: var(--glass-highlight);
@@ -53,7 +53,7 @@
       --text-sub: rgba(15, 23, 42, 0.85);
       --text-caption: rgba(15, 23, 42, 0.88);
       --glass-surface: rgba(212, 224, 239, 0.56);
-      --glass-highlight: rgba(158, 190, 228, 0.56);
+      --glass-highlight: rgba(255, 255, 255, 0.56);
       --glass-border: rgba(255, 255, 255, 0.55);
       --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       --bg-fallback: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
@@ -1537,7 +1537,7 @@
       }
     }
 
-    /* 桌面和移动端共用同一套玻璃材质，强调态使用半透明蓝色。 */
+    /* 桌面和移动端共用玻璃材质，强调态随主题使用半透明黑白色。 */
     .glass-card,
     .admin-dropdown,
     .search-bar-box,
