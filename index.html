@@ -25,7 +25,7 @@
       --text-main: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.85);
       --text-caption: rgba(255, 255, 255, 0.88);
-      --glass-surface: rgba(33, 47, 69, 0.56);
+      --glass-surface: rgba(var(--wallpaper-tint-dark, 40, 40, 40), 0.56);
       --glass-highlight: rgba(0, 0, 0, 0.56);
       --glass-filter: blur(11px) saturate(155%);
       --glass-bg: var(--glass-surface);
@@ -52,10 +52,10 @@
       --text-main: #0f172a;
       --text-sub: rgba(15, 23, 42, 0.85);
       --text-caption: rgba(15, 23, 42, 0.88);
-      --glass-surface: rgba(212, 224, 239, 0.56);
+      --glass-surface: rgba(var(--wallpaper-tint-light, 224, 224, 224), 0.56);
       --glass-highlight: rgba(255, 255, 255, 0.56);
       --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       --bg-fallback: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
       --caption-color: var(--text-caption);
       --caption-outline: rgba(255, 255, 255, 0.85);
@@ -2156,6 +2156,51 @@
     let activeDayIndex = 0;
     let isCustomMode = false;
     let lastLoadedImage = null;
+    let wallpaperRequest = 0;
+
+    function adaptGlassTint(img) {
+      const rootStyle = document.documentElement.style;
+      try {
+        const canvas = document.createElement("canvas");
+        const size = 32;
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) throw new Error("Canvas unavailable");
+
+        const scale = Math.max(window.innerWidth / img.naturalWidth, window.innerHeight / img.naturalHeight);
+        const w = window.innerWidth / scale, h = window.innerHeight / scale;
+        ctx.drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - h) / 2, w, h, 0, 0, size, size);
+        const pixels = ctx.getImageData(0, 0, size, size).data;
+        const bins = Array.from({ length: 12 }, () => ({ weight: 0, rgb: [0, 0, 0] }));
+        const average = [0, 0, 0];
+        let count = 0, colorWeight = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i + 3] < 128) continue;
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+          average[0] += r; average[1] += g; average[2] += b; count++;
+          if (max === 0 || delta / max < 0.12) continue;
+          let hue = max === r ? (g - b) / delta : max === g ? 2 + (b - r) / delta : 4 + (r - g) / delta;
+          hue = (hue * 60 + 360) % 360;
+          const bin = bins[Math.round(hue / 30) % 12];
+          const weight = (delta / max) * (0.35 + 0.65 * max / 255);
+          bin.weight += weight; colorWeight += weight;
+          bin.rgb[0] += r * weight; bin.rgb[1] += g * weight; bin.rgb[2] += b * weight;
+        }
+        if (!count) throw new Error("Empty image");
+        const dominant = bins.reduce((a, b) => a.weight > b.weight ? a : b);
+        const rgb = average.map((sum, i) => {
+          const mean = sum / count;
+          return colorWeight > count * 0.08 && dominant.weight > 0
+            ? mean * 0.2 + (dominant.rgb[i] / dominant.weight) * 0.8 : mean;
+        });
+        rootStyle.setProperty("--wallpaper-tint-dark", rgb.map(c => Math.round(20 * 0.7 + c * 0.3)).join(", "));
+        rootStyle.setProperty("--wallpaper-tint-light", rgb.map(c => Math.round(235 * 0.78 + c * 0.22)).join(", "));
+      } catch (_) {
+        rootStyle.removeProperty("--wallpaper-tint-dark");
+        rootStyle.removeProperty("--wallpaper-tint-light");
+      }
+    }
 
     function getOffsetDateString(offsetDays) {
       const d = new Date(Date.now() - offsetDays * 86400000);
@@ -2253,25 +2298,39 @@
           "--caption-outline",
           isBright ? "rgba(255, 255, 255, 0.85)" : "rgba(15, 23, 42, 0.85)"
         );
-      } catch (_) {}
+      } catch (_) {
+        captionEl.style.removeProperty("--caption-color");
+        captionEl.style.removeProperty("--caption-outline");
+      }
     }
 
-    function setWallpaperImage(src, captionText) {
+    function setWallpaperImage(src, captionText, requestId = ++wallpaperRequest) {
       const img = new Image();
       img.crossOrigin = "anonymous";
-      img.onload = () => {
-        lastLoadedImage = img;
+      const applyImage = (loaded) => {
+        if (requestId !== wallpaperRequest) return;
+        lastLoadedImage = loaded;
         wallpaperEl.style.backgroundImage = `url("${src}")`;
         captionEl.textContent = captionText || "";
-        adaptCaptionContrast(img);
+        adaptGlassTint(loaded);
+        adaptCaptionContrast(loaded);
       };
+      img.onload = () => applyImage(img);
       img.onerror = () => {
-        captionEl.textContent = "壁纸加载失败，请更换链接或重试";
+        if (requestId !== wallpaperRequest) return;
+        // 部分图片网站不允许读取像素，仍尝试显示图片并使用中性玻璃底色。
+        const fallback = new Image();
+        fallback.onload = () => applyImage(fallback);
+        fallback.onerror = () => {
+          if (requestId === wallpaperRequest) captionEl.textContent = "壁纸加载失败，请更换链接或重试";
+        };
+        fallback.src = src;
       };
       img.src = src;
     }
 
     async function loadBingWallpaper(index = 0) {
+      const requestId = ++wallpaperRequest;
       isCustomMode = false;
       activeDayIndex = index;
       toggleDateBtn.classList.toggle("active", index > 0);
@@ -2284,12 +2343,14 @@
       ];
 
       for (const url of endpoints) {
+        if (requestId !== wallpaperRequest) return;
         try {
           const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) continue;
           const data = await res.json();
+          if (requestId !== wallpaperRequest) return;
           if (data && data.url) {
-            setWallpaperImage(data.url, data.copyright || "");
+            setWallpaperImage(data.url, data.copyright || "", requestId);
             return;
           }
         } catch (_) {}
@@ -2401,6 +2462,7 @@
 
     window.addEventListener("resize", () => {
       if (lastLoadedImage) {
+        adaptGlassTint(lastLoadedImage);
         adaptCaptionContrast(lastLoadedImage);
       }
     });
