@@ -37,7 +37,7 @@
       --input-border: rgba(255, 255, 255, 0.24);
       --bg-fallback: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       --caption-color: var(--text-caption);
-      --caption-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+      --caption-outline: rgba(15, 23, 42, 0.85);
       --cn: #f87171;
       --jp: #fbbf24;
       --us: #60a5fa;
@@ -61,7 +61,7 @@
       --input-border: rgba(15, 23, 42, 0.16);
       --bg-fallback: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
       --caption-color: var(--text-caption);
-      --caption-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+      --caption-outline: rgba(255, 255, 255, 0.85);
       --cn: #dc2626;
       --jp: #d97706;
       --us: #2563eb;
@@ -201,7 +201,8 @@
       top: calc(var(--bar-height) + 8px);
       left: 0;
       z-index: 2;
-      width: min(260px, calc(100vw - 48px));
+      width: max-content;
+      max-width: calc(100vw - 48px);
       padding: 0.45rem;
       border-radius: 16px;
       background: var(--glass-popover-bg);
@@ -218,8 +219,6 @@
     .admin-link {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       padding: 0.6rem 0.75rem;
       border-radius: 11px;
       color: var(--text-main);
@@ -231,18 +230,6 @@
 
     .admin-link:hover {
       background: var(--pill-bg);
-    }
-
-    .admin-link > span:first-child {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .admin-link-sub {
-      font-size: 0.72rem;
-      color: var(--text-sub);
-      text-align: right;
-      overflow-wrap: anywhere;
     }
 
     .search-detach-panel {
@@ -1109,8 +1096,9 @@
       line-height: 1.4;
       text-align: right;
       color: var(--caption-color);
-      text-shadow: var(--caption-shadow);
-      transition: color 0.3s ease, text-shadow 0.3s ease;
+      -webkit-text-stroke: 0.1em var(--caption-outline);
+      paint-order: stroke fill;
+      transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
       pointer-events: none;
     }
 
@@ -1319,7 +1307,7 @@
 
       .admin-dropdown {
         top: calc(100% + var(--ui-gap));
-        width: min(260px, 100%);
+        max-width: 100%;
       }
 
       .admin-link {
@@ -1572,7 +1560,6 @@
       <nav class="admin-dropdown" id="admin-dropdown" aria-label="管理后台菜单">
         <a class="admin-link" href="https://developers.muchacholindo.dpdns.org/admin" target="_blank" rel="noopener noreferrer">
           <span>进入管理后台</span>
-          <span class="admin-link-sub">developers.muchacholindo.dpdns.org<wbr>/admin</span>
         </a>
       </nav>
     </div>
@@ -2204,10 +2191,8 @@
           isBright ? "rgba(15, 23, 42, 0.92)" : "rgba(255, 255, 255, 0.92)"
         );
         captionEl.style.setProperty(
-          "--caption-shadow",
-          isBright
-            ? "0 1px 8px rgba(255, 255, 255, 0.92)"
-            : "0 1px 8px rgba(0, 0, 0, 0.78)"
+          "--caption-outline",
+          isBright ? "rgba(255, 255, 255, 0.85)" : "rgba(15, 23, 42, 0.85)"
         );
       } catch (_) {}
     }
