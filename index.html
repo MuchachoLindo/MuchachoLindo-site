@@ -25,16 +25,19 @@
       --text-main: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.85);
       --text-caption: rgba(255, 255, 255, 0.88);
-      --glass-bg: rgba(15, 23, 42, 0.28);
-      --glass-bg-hover: rgba(15, 23, 42, 0.4);
-      --glass-popover-bg: rgba(15, 23, 42, 0.52);
-      --calendar-header-bg: rgba(15, 23, 42, 0.38);
+      --glass-surface: rgba(33, 47, 69, 0.56);
+      --glass-highlight: rgba(91, 141, 199, 0.56);
+      --glass-filter: blur(11px) saturate(155%);
+      --glass-bg: var(--glass-surface);
+      --glass-bg-hover: var(--glass-highlight);
+      --glass-popover-bg: var(--glass-surface);
+      --calendar-header-bg: var(--glass-surface);
       --glass-border: rgba(255, 255, 255, 0.24);
-      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      --pill-bg: rgba(255, 255, 255, 0.14);
-      --pill-active-bg: rgba(255, 255, 255, 0.32);
-      --input-bg: rgba(255, 255, 255, 0.12);
-      --input-border: rgba(255, 255, 255, 0.24);
+      --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --pill-bg: var(--glass-surface);
+      --pill-active-bg: var(--glass-highlight);
+      --input-bg: var(--glass-surface);
+      --input-border: var(--glass-border);
       --bg-fallback: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       --caption-color: var(--text-caption);
       --caption-outline: rgba(15, 23, 42, 0.85);
@@ -49,16 +52,10 @@
       --text-main: #0f172a;
       --text-sub: rgba(15, 23, 42, 0.85);
       --text-caption: rgba(15, 23, 42, 0.88);
-      --glass-bg: rgba(255, 255, 255, 0.48);
-      --glass-bg-hover: rgba(255, 255, 255, 0.62);
-      --glass-popover-bg: rgba(255, 255, 255, 0.78);
-      --calendar-header-bg: rgba(148, 163, 184, 0.32);
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --pill-bg: rgba(15, 23, 42, 0.08);
-      --pill-active-bg: rgba(255, 255, 255, 0.94);
-      --input-bg: rgba(255, 255, 255, 0.65);
-      --input-border: rgba(15, 23, 42, 0.16);
+      --glass-surface: rgba(212, 224, 239, 0.56);
+      --glass-highlight: rgba(158, 190, 228, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       --bg-fallback: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
       --caption-color: var(--text-caption);
       --caption-outline: rgba(255, 255, 255, 0.85);
@@ -94,8 +91,8 @@
       padding: 1.15rem 1.4rem;
       border-radius: 20px;
       background: var(--glass-bg);
-      backdrop-filter: blur(11px) saturate(155%);
-      -webkit-backdrop-filter: blur(11px) saturate(155%);
+      backdrop-filter: var(--glass-filter);
+      -webkit-backdrop-filter: var(--glass-filter);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -206,8 +203,8 @@
       padding: 0.45rem;
       border-radius: 16px;
       background: var(--glass-popover-bg);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: var(--glass-filter);
+      -webkit-backdrop-filter: var(--glass-filter);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
@@ -265,8 +262,8 @@
       padding: 0 0.55rem;
       border-radius: 18px;
       background: var(--glass-popover-bg);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: var(--glass-filter);
+      -webkit-backdrop-filter: var(--glass-filter);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
@@ -351,8 +348,8 @@
       padding: 0.4rem;
       border-radius: 16px;
       background: var(--glass-popover-bg);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: var(--glass-filter);
+      -webkit-backdrop-filter: var(--glass-filter);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       max-height: 280px;
@@ -457,6 +454,10 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 0.6rem;
+      padding: 4px;
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      background: var(--glass-surface);
     }
 
     .calendar-scrim {
@@ -537,8 +538,8 @@
       background: var(--pill-bg);
       -webkit-appearance: none;
       appearance: none;
-      -webkit-backdrop-filter: blur(11px) saturate(155%);
-      backdrop-filter: blur(11px) saturate(155%);
+      -webkit-backdrop-filter: var(--glass-filter);
+      backdrop-filter: var(--glass-filter);
       color: var(--text-main);
       font-family: inherit;
       font-size: 0.82rem;
@@ -599,6 +600,7 @@
     }
 
     .cal-day.selected {
+      background: var(--glass-highlight);
       box-shadow: inset 0 0 0 1.5px var(--text-main);
     }
 
@@ -971,8 +973,8 @@
       padding: 0.65rem;
       border-radius: 18px;
       background: var(--glass-popover-bg);
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: var(--glass-filter);
+      -webkit-backdrop-filter: var(--glass-filter);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
@@ -1066,7 +1068,7 @@
     }
 
     .mini-btn:hover {
-      opacity: 0.9;
+      background: var(--glass-highlight);
     }
 
     .mini-btn:active {
@@ -1427,9 +1429,7 @@
         border: 1px solid var(--glass-border);
         border-radius: 12px;
         background: var(--calendar-header-bg);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 8px rgba(15, 23, 42, 0.12);
-        backdrop-filter: blur(11px) saturate(155%);
-        -webkit-backdrop-filter: blur(11px) saturate(155%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       .cal-nav-btn,
@@ -1535,6 +1535,65 @@
         width: 100%;
         justify-content: space-around;
       }
+    }
+
+    /* 桌面和移动端共用同一套玻璃材质，强调态使用半透明蓝色。 */
+    .glass-card,
+    .admin-dropdown,
+    .search-bar-box,
+    .suggestions-dropdown,
+    .glass-popover,
+    .cal-head,
+    .cal-select,
+    .cal-detail,
+    .cal-chip,
+    .cal-tabs,
+    .seg-group,
+    .engine-icons-group,
+    .url-input,
+    .mini-btn,
+    .search-trigger-btn,
+    .search-submit-btn,
+    .meta-toggle,
+    .cal-nav-btn,
+    .engine-icon-btn.active,
+    .icon-btn.active,
+    .cal-tab.active,
+    .cal-day.today,
+    .cal-day.selected,
+    .date-option-btn.active,
+    .admin-link:hover,
+    .suggestion-item:hover,
+    .cal-up-row:hover,
+    .date-option-btn:hover,
+    .cal-day:hover,
+    .cal-tab:hover,
+    .engine-icon-btn:hover,
+    .icon-btn:hover {
+      -webkit-backdrop-filter: var(--glass-filter);
+      backdrop-filter: var(--glass-filter);
+    }
+
+    .cal-tab:hover,
+    .engine-icon-btn:hover,
+    .icon-btn:hover {
+      background: var(--glass-highlight);
+    }
+
+    .search-trigger-btn,
+    .search-submit-btn,
+    .meta-toggle,
+    .cal-nav-btn,
+    .engine-icon-btn.active,
+    .icon-btn.active,
+    .cal-tab.active,
+    .date-option-btn.active,
+    .cal-day.today {
+      box-shadow: inset 0 0 0 1px var(--glass-border);
+    }
+
+    .cal-day.selected {
+      box-shadow: inset 0 0 0 1.5px var(--text-main);
     }
   </style>
 </head>
