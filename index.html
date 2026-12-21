@@ -28,6 +28,7 @@
       --glass-bg: rgba(15, 23, 42, 0.28);
       --glass-bg-hover: rgba(15, 23, 42, 0.4);
       --glass-popover-bg: rgba(15, 23, 42, 0.52);
+      --calendar-header-bg: rgba(15, 23, 42, 0.38);
       --glass-border: rgba(255, 255, 255, 0.24);
       --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       --pill-bg: rgba(255, 255, 255, 0.14);
@@ -51,6 +52,7 @@
       --glass-bg: rgba(255, 255, 255, 0.48);
       --glass-bg-hover: rgba(255, 255, 255, 0.62);
       --glass-popover-bg: rgba(255, 255, 255, 0.78);
+      --calendar-header-bg: rgba(148, 163, 184, 0.32);
       --glass-border: rgba(255, 255, 255, 0.78);
       --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --pill-bg: rgba(15, 23, 42, 0.08);
@@ -1409,6 +1411,7 @@
         max-height: min(88vh, 760px);
         max-height: min(88dvh, 760px);
         padding: clamp(6px, 2vw, 12px);
+        background: var(--glass-bg);
         z-index: 40;
       }
 
@@ -1432,10 +1435,13 @@
         top: 0;
         z-index: 2;
         gap: clamp(2px, 1vw, 6px);
-        padding: 4px 0;
-        background: var(--glass-popover-bg);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        padding: clamp(3px, 1vw, 6px);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: var(--calendar-header-bg);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 8px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(11px) saturate(155%);
+        -webkit-backdrop-filter: blur(11px) saturate(155%);
       }
 
       .cal-nav-btn,
