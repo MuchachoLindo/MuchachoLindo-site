@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MuchachoLindo</title>
   <meta name="application-name" content="MuchachoLindo" />
   <meta name="apple-mobile-web-app-title" content="MuchachoLindo" />
@@ -195,7 +195,11 @@
 
     .admin-dropdown {
       display: none;
-      min-width: 240px;
+      position: absolute;
+      top: calc(var(--bar-height) + 8px);
+      left: 0;
+      z-index: 2;
+      width: min(260px, calc(100vw - 48px));
       padding: 0.45rem;
       border-radius: 16px;
       background: var(--glass-popover-bg);
@@ -243,7 +247,8 @@
       display: flex;
       flex-direction: column;
       width: 0;
-      max-width: min(560px, calc(100vw - 320px));
+      max-width: min(560px, max(0px, calc(100vw - 590px)));
+      flex-shrink: 0;
       opacity: 0;
       transform: translateX(-22px) scaleX(0.92);
       transform-origin: left center;
@@ -256,7 +261,7 @@
     }
 
     .search-detach-panel.open {
-      width: min(560px, calc(100vw - 320px));
+      width: min(560px, max(0px, calc(100vw - 590px)));
       opacity: 1;
       transform: translateX(0) scaleX(1);
       pointer-events: auto;
@@ -463,6 +468,14 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 0.6rem;
+    }
+
+    .calendar-scrim {
+      display: none;
+    }
+
+    .cal-close {
+      flex-shrink: 0;
     }
 
     .cal-nav-btn {
@@ -1185,13 +1198,27 @@
     }
 
     /* 手机端专属布局：顶部标题栏 + 向下分离搜索框；底部依次为 IP -> 时间 -> 主题与壁纸 */
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
+      :root {
+        --ui-space: clamp(8px, 3vw, 16px);
+        --ui-gap: clamp(4px, 1.5vw, 8px);
+        --ui-control: clamp(36px, 10.5vw, 44px);
+        --ui-radius: clamp(12px, 4vw, 18px);
+        --calendar-cell: clamp(27px, min(10vw, 5.3vh), 42px);
+        --calendar-cell: clamp(27px, min(10vw, 5.3dvh), 42px);
+      }
+
       body {
-        padding: 16px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(var(--ui-space), env(safe-area-inset-top))
+          max(var(--ui-space), env(safe-area-inset-right))
+          max(var(--ui-space), env(safe-area-inset-bottom))
+          max(var(--ui-space), env(safe-area-inset-left));
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 14px;
+        gap: var(--ui-space);
       }
 
       .glass-card,
@@ -1217,12 +1244,28 @@
 
       /* 顶部组 */
       .top-header-row {
+        position: relative;
+        top: auto;
+        left: auto;
         order: 1;
         flex-direction: column;
-        gap: 10px;
+        gap: var(--ui-gap);
+      }
+
+      .glass-card,
+      .search-bar-box,
+      .glass-popover {
+        border-radius: var(--ui-radius);
+      }
+
+      .glass-card {
+        padding: clamp(8px, 2.5vw, 16px);
       }
 
       .top-left {
+        height: auto;
+        min-height: var(--ui-control);
+        gap: var(--ui-gap);
         justify-content: space-between;
         align-items: center;
       }
@@ -1230,6 +1273,31 @@
       /* 标题占满搜索按钮左侧的空白，连点三次更容易点中 */
       .brand-title {
         flex: 1;
+        min-width: 0;
+        font-size: clamp(1rem, 4.5vw, 1.25rem);
+        gap: var(--ui-gap);
+      }
+
+      .brand-avatar {
+        height: calc(var(--ui-control) - 4px);
+      }
+
+      .search-trigger-btn,
+      .engine-icon-btn,
+      .search-submit-btn,
+      .icon-btn {
+        width: var(--ui-control);
+        height: var(--ui-control);
+        flex-shrink: 0;
+      }
+
+      .admin-dropdown {
+        top: calc(100% + var(--ui-gap));
+        width: min(260px, 100%);
+      }
+
+      .admin-link {
+        min-height: var(--ui-control);
       }
 
       .bottom-left {
@@ -1257,11 +1325,28 @@
       }
 
       .search-detach-panel.open {
-        max-height: 360px;
+        max-height: min(65vh, 440px);
         opacity: 1;
         transform: translateY(0) scaleY(1);
         pointer-events: auto;
         overflow: visible;
+      }
+
+      .search-bar-box {
+        height: auto;
+        min-height: var(--ui-control);
+        padding: var(--ui-gap);
+        gap: var(--ui-gap);
+        flex-wrap: wrap;
+      }
+
+      .search-input {
+        height: var(--ui-control);
+        min-width: 70px;
+      }
+
+      .suggestions-dropdown {
+        max-height: min(280px, 35vh);
       }
 
       /* 底部顺序 1：IP / UA（及壁纸注释） */
@@ -1278,6 +1363,7 @@
       /* 底部顺序 2：时间（点击展开万年历，手机端以底部面板形式弹出） */
       .top-right-group {
         order: 3;
+        z-index: auto;
       }
 
       .top-right {
@@ -1290,14 +1376,96 @@
 
       .glass-popover.calendar-panel {
         position: fixed;
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
-        width: auto;
+        left: 50%;
+        right: auto;
+        bottom: max(var(--ui-space), env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: min(440px, calc(100% - 2 * var(--ui-space)));
         max-width: none;
-        max-height: calc(100vh - 32px);
-        max-height: calc(100dvh - 32px);
+        max-height: min(88vh, 760px);
+        max-height: min(88dvh, 760px);
+        padding: clamp(6px, 2vw, 12px);
         z-index: 40;
+      }
+
+      body.calendar-open {
+        overflow: hidden;
+      }
+
+      body.calendar-open .calendar-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 39;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgba(0, 0, 0, 0.28);
+      }
+
+      .cal-head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        gap: clamp(2px, 1vw, 6px);
+        padding: 4px 0;
+        background: var(--glass-popover-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .cal-nav-btn,
+      .cal-select {
+        height: clamp(30px, 8vw, 38px);
+      }
+
+      .cal-nav-btn {
+        width: clamp(30px, 8vw, 38px);
+      }
+
+      .cal-selects {
+        gap: clamp(2px, 1vw, 6px);
+      }
+
+      .cal-select {
+        padding: 0 0.2rem;
+        font-size: clamp(0.72rem, 2.7vw, 0.82rem);
+      }
+
+      .cal-day {
+        height: var(--calendar-cell);
+        border-radius: clamp(6px, 2vw, 11px);
+      }
+
+      .cal-solar {
+        font-size: clamp(0.78rem, 3.6vw, 0.95rem);
+      }
+
+      .cal-sub {
+        font-size: clamp(0.53rem, 2.35vw, 0.62rem);
+      }
+
+      .cal-badge {
+        top: 1px;
+        right: 2px;
+        font-size: 0.48rem;
+      }
+
+      .cal-dots {
+        bottom: 1px;
+        gap: 1px;
+      }
+
+      .cal-dots .cal-dot {
+        width: 3px;
+        height: 3px;
+      }
+
+      .cal-tab,
+      .cal-up-row,
+      .date-option-btn,
+      .mini-btn {
+        min-height: clamp(32px, 8.5vw, 40px);
       }
 
       /* 底部顺序 3：暗黑模式与壁纸那一栏 */
@@ -1309,11 +1477,39 @@
         width: 100%;
         justify-content: space-between;
         flex-wrap: wrap;
+        gap: var(--ui-gap);
+      }
+
+      .seg-group {
+        gap: clamp(2px, 1vw, 4px);
+        max-width: 100%;
+      }
+
+      .glass-card.meta-card {
+        padding-right: calc(var(--ui-control) + var(--ui-space));
+      }
+
+      .meta-toggle {
+        width: var(--ui-control);
+        height: var(--ui-control);
+        top: 6px;
+        right: 6px;
+      }
+
+      .panel-row {
+        flex-wrap: wrap;
       }
 
       .glass-popover,
       .admin-dropdown {
         max-width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .search-bar-box .engine-icons-group {
+        width: 100%;
+        justify-content: space-around;
       }
     }
   </style>
@@ -1429,13 +1625,14 @@
 
   <!-- 时间区域（桌面右上 / 手机底部第2项）：点击展开万年历 -->
   <div class="top-right-group" id="top-right-group">
-    <section class="glass-card top-right" id="clock-card" role="button" tabindex="0" aria-expanded="false" aria-controls="calendar-panel" aria-label="北京时间，点击展开万年历">
-      <div class="clock-label">北京时间 (GMT+8)
+    <section class="glass-card top-right" id="clock-card" role="button" tabindex="0" aria-expanded="false" aria-controls="calendar-panel" aria-label="本地时间，点击展开万年历">
+      <div class="clock-label"><span id="clock-zone">本地时间</span>
         <svg class="clock-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </div>
-      <div class="clock-value" id="gmt8-clock">加载中...</div>
+      <div class="clock-value" id="local-clock">加载中...</div>
     </section>
 
+    <button type="button" class="calendar-scrim" id="calendar-scrim" aria-label="关闭万年历" tabindex="-1"></button>
     <div class="glass-popover calendar-panel" id="calendar-panel" role="dialog" aria-label="万年历">
       <div class="cal-head">
         <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="上个月" title="上个月">
@@ -1449,6 +1646,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
         </button>
         <button type="button" class="mini-btn" id="cal-today">今天</button>
+        <button type="button" class="cal-nav-btn cal-close" id="cal-close" aria-label="关闭万年历" title="关闭万年历">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
       <div class="cal-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
       <div class="cal-grid" id="cal-grid" role="grid"></div>
@@ -1779,25 +1979,46 @@
       }, 140);
     });
 
-    const clockEl = document.getElementById("gmt8-clock");
-    const formatter = new Intl.DateTimeFormat("zh-CN", {
-      timeZone: "Asia/Shanghai",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    });
+    const clockEl = document.getElementById("local-clock");
+    const clockZoneEl = document.getElementById("clock-zone");
+    const clockCard = document.getElementById("clock-card");
+    let clockZone = null;
+    let formatter;
+
+    function refreshClockZone() {
+      const zone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (formatter && zone === clockZone) return;
+      clockZone = zone;
+      formatter = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: zone,
+        timeZoneName: "short",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+      clockCard.title = zone || "设备本地时区";
+      clockCard.setAttribute("aria-label", `本地时间${zone ? "，时区 " + zone : ""}，点击展开万年历`);
+    }
 
     function updateClock() {
       const parts = formatter.formatToParts(new Date());
       const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
       clockEl.textContent = `${map.year}年${map.month}月${map.day}日 ${map.hour}:${map.minute}:${map.second}`;
+      clockZoneEl.textContent = `本地时间${map.timeZoneName ? " · " + map.timeZoneName : ""}`;
     }
-    updateClock();
+    function syncClockZone() {
+      refreshClockZone();
+      updateClock();
+    }
+    syncClockZone();
     setInterval(updateClock, 1000);
+    setInterval(syncClockZone, 60000);
+    window.addEventListener("focus", syncClockZone);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncClockZone(); });
 
     const STORAGE_KEY = "muchacholindo_theme_preference";
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -2022,7 +2243,7 @@
       if (!topLeftGroup.contains(e.target)) {
         adminDropdown.classList.remove("open");
       }
-      if (!searchDetachPanel.contains(e.target) && !searchTriggerBtn.contains(e.target)) {
+      if (!searchDetachPanel.contains(e.target) && !searchTriggerBtn.contains(e.target) && !adminDropdown.contains(e.target)) {
         closeSearchBar();
       }
       if (!bottomLeftGroup.contains(e.target)) {
@@ -2359,11 +2580,9 @@
       const keyNum = (k) => { const o = parseKey(k); return dayNum(o.y, o.m, o.d); };
       const fromDayNum = (n) => { const t = new Date(n * 864e5); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
       const weekdayOf = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-      const bjFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" });
-      function bjToday() {
-        const p = bjFmt.formatToParts(new Date());
-        const g = (t) => p.find((x) => x.type === t).value;
-        return `${g("year")}-${g("month")}-${g("day")}`;
+      function localToday() {
+        const now = new Date();
+        return keyOf(now.getFullYear(), now.getMonth() + 1, now.getDate());
       }
       const LS = {
         get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
@@ -2477,7 +2696,7 @@
           try { store[kind].set(year, normalize(kind, cached.d, year)); loadedAt.set(id, cached.t || 0); } catch (_) {}
         }
         const have = store[kind].has(year);
-        const ttl = year < parseKey(bjToday()).y ? 90 * 864e5 : FRESH_MS;
+        const ttl = year < parseKey(localToday()).y ? 90 * 864e5 : FRESH_MS;
         if (!force) {
           if (have && Date.now() - (loadedAt.get(id) || 0) < ttl) return Promise.resolve();
           if (Date.now() - (failedAt.get(id) || 0) < 60000) return Promise.resolve();
@@ -2574,6 +2793,9 @@
       const group = document.getElementById("top-right-group");
       const card = document.getElementById("clock-card");
       const panel = document.getElementById("calendar-panel");
+      const closeButton = document.getElementById("cal-close");
+      const scrim = document.getElementById("calendar-scrim");
+      const calendarMedia = window.matchMedia("(max-width: 960px)");
       const gridEl = document.getElementById("cal-grid");
       const detailEl = document.getElementById("cal-detail");
       const upListEl = document.getElementById("cal-up-list");
@@ -2582,7 +2804,7 @@
       const monthSel = document.getElementById("cal-month");
       const tabs = panel.querySelectorAll(".cal-tab");
 
-      let isOpen = false, region = "cn", todayK = bjToday(), viewY = 0, viewM = 0, selKey = "", lunarState = "idle", renderQueued = false;
+      let isOpen = false, region = "cn", todayK = localToday(), viewY = 0, viewM = 0, selKey = "", lunarState = "idle", renderQueued = false;
 
       for (let y = MIN_YEAR; y <= MAX_YEAR; y++) yearSel.insertAdjacentHTML("beforeend", `<option value="${y}">${y} 年</option>`);
       for (let m = 1; m <= 12; m++) monthSel.insertAdjacentHTML("beforeend", `<option value="${m}">${m} 月</option>`);
@@ -2719,33 +2941,56 @@
         if (typeof closeSearchBar === "function") closeSearchBar();
         ["admin-dropdown", "date-submenu", "custom-wallpaper-panel"].forEach((id) => { const el = document.getElementById(id); if (el) el.classList.remove("open"); });
         isOpen = true;
-        todayK = bjToday();
+        todayK = localToday();
         const t = parseKey(todayK);
         selKey = todayK; viewY = t.y; viewM = t.m;
         card.setAttribute("aria-expanded", "true");
         panel.classList.add("open");
+        document.body.classList.add("calendar-open");
+        if (calendarMedia.matches) panel.setAttribute("aria-modal", "true");
+        panel.scrollTop = 0;
+        closeButton.focus({ preventScroll: true });
         startLunar();
         renderAll();
         ensureData();
       }
-      function close() {
+      function close(restoreFocus = false) {
         if (!isOpen) return;
         isOpen = false;
         card.setAttribute("aria-expanded", "false");
         panel.classList.remove("open");
+        panel.removeAttribute("aria-modal");
+        document.body.classList.remove("calendar-open");
+        if (restoreFocus) card.focus({ preventScroll: true });
       }
 
       card.addEventListener("click", (e) => { e.stopPropagation(); isOpen ? close() : open(); });
       card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } });
       group.addEventListener("click", (e) => e.stopPropagation());
       document.addEventListener("click", (e) => { if (isOpen && !group.contains(e.target)) close(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+      closeButton.addEventListener("click", () => close(true));
+      scrim.addEventListener("click", () => close(true));
+      calendarMedia.addEventListener("change", () => {
+        if (!isOpen) return;
+        if (calendarMedia.matches) panel.setAttribute("aria-modal", "true");
+        else panel.removeAttribute("aria-modal");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!isOpen) return;
+        if (e.key === "Escape") { close(true); return; }
+        if (e.key !== "Tab" || !calendarMedia.matches) return;
+        const controls = [...panel.querySelectorAll("button:not([disabled]), select:not([disabled])")].filter((el) => el.offsetParent !== null);
+        if (!controls.length) return;
+        const first = controls[0], last = controls[controls.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      });
       const searchBtn = document.getElementById("search-trigger-btn");
-      if (searchBtn) searchBtn.addEventListener("click", close);
+      if (searchBtn) searchBtn.addEventListener("click", () => close());
 
       document.getElementById("cal-prev").addEventListener("click", () => setView(viewM === 1 ? viewY - 1 : viewY, viewM === 1 ? 12 : viewM - 1));
       document.getElementById("cal-next").addEventListener("click", () => setView(viewM === 12 ? viewY + 1 : viewY, viewM === 12 ? 1 : viewM + 1));
-      document.getElementById("cal-today").addEventListener("click", () => { todayK = bjToday(); selectDate(todayK, true); renderUpcoming(); });
+      document.getElementById("cal-today").addEventListener("click", () => { todayK = localToday(); selectDate(todayK, true); renderUpcoming(); });
       yearSel.addEventListener("change", () => setView(+yearSel.value, viewM));
       monthSel.addEventListener("change", () => setView(viewY, +monthSel.value));
       gridEl.addEventListener("click", (e) => { const b = e.target.closest(".cal-day"); if (b) selectDate(b.dataset.date, true); });
